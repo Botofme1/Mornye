@@ -162,6 +162,8 @@ import 'package:mornye/utils/file_access.dart';
 import 'package:mornye/utils/home_greeting.dart';
 import 'package:mornye/utils/user_facing_error.dart' show isRateLimitMessage;
 import 'package:mornye/screens/playlist_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:mornye/services/youtube_auth.dart';
 import 'package:mornye/screens/downloaded_album_screen.dart';
 import 'package:mornye/screens/local_album_screen.dart';
 import 'package:mornye/widgets/download_service_picker.dart';
@@ -224,6 +226,7 @@ part 'home_tab_explore.dart';
 part 'home_tab_recent.dart';
 part 'home_tab_import.dart';
 part 'home_tab_intro.dart';
+part 'home_tab_library_grid.dart';
 part 'home_tab_pins.dart';
 part 'home_tab_quick.dart';
 part 'home_tab_search_desktop.dart';
@@ -1282,6 +1285,8 @@ class _HomeTabState extends ConsumerState<HomeTab>
                   !_searchingLibrary &&
                   !homeFeedDisabled)
                 _buildBrowseSliver(),
+              if (_showsHome)
+                const SliverToBoxAdapter(child: _HomeLibraryGrid()),
               if (_showsHome) _buildHomeSectionsSliver(sectionMotion),
               if (showExplore) _buildExploreSliver(colorScheme: colorScheme),
               if (showExploreLoading) _buildExploreLoadingSliver(),

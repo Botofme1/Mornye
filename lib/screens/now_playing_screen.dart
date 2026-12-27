@@ -28,6 +28,8 @@ import 'package:mornye/theme/cover_palette.dart';
 import 'package:mornye/theme/mornye_theme.dart';
 import 'package:mornye/theme/player_artwork_theme.dart';
 import 'package:mornye/utils/adaptive_layout.dart';
+import 'package:mornye/utils/desktop_platform.dart';
+import 'package:mornye/widgets/poster_player.dart';
 import 'package:mornye/utils/file_access.dart';
 import 'package:mornye/utils/logger.dart';
 import 'package:mornye/utils/lyrics_parser.dart';
@@ -574,6 +576,23 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
           ),
         ),
         body: Center(child: Text(context.l10n.nowPlayingNothingPlaying)),
+      );
+    }
+
+    if (isDesktopPlatform && !widget.embedded) {
+      return PosterPlayer(
+        mediaItem: mediaItem,
+        onMinimize: _minimize,
+        onQueue: () => _showQueueSheet(context, colorScheme),
+        lyrics: PlayerLyricsSection(
+          metadata: _trackMetadata,
+          seekPreview: _seekPreview,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: const Color(0xFF3E5866),
+            brightness: Brightness.dark,
+          ),
+          isActive: true,
+        ),
       );
     }
 
